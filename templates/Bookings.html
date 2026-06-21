@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Tracker - Bookings</title>
+    <style>
+        :root {
+            /* Neon Cyberpunk Theme Variables */
+            --bg-dark-base: #0a0c0e;       
+            --bg-dark-card: #12161a;       
+            --bg-dark-input: #171d22;      
+            --accent-glow: #39ff14;        
+            --accent-muted: #1e4620;       
+            --text-primary: #f0f4f8;       
+            --text-secondary: #8a99ad;     
+            --border-color: #232c35;       
+            --danger: #ef4444;
+            --grid-overlay: linear-gradient(rgba(57, 255, 20, 0.015) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(57, 255, 20, 0.015) 1px, transparent 1px);
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark-base);
+            background-image: var(--grid-overlay);
+            background-size: 40px 40px;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media(min-width: 950px) {
+            .grid-layout { grid-template-columns: 380px 1fr; }
+        }
+
+        .card {
+            background: var(--bg-dark-card);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        h2, h3, h4 { margin-top: 0; color: #ffffff; }
+
+        .form-control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            background-color: var(--bg-dark-input);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr 80px;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-glow);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover { 
+            background-color: var(--accent-glow);
+            color: var(--bg-dark-base);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+
+        .btn-secondary { color: #8a99ad; border-color: #475569; }
+        .btn-secondary:hover { background-color: #475569; color: #ffffff; box-shadow: none; }
+        
+        .btn-danger { color: var(--danger); border-color: var(--danger); }
+        .btn-danger:hover { background-color: var(--danger); color: white; box-shadow: 0 0 12px rgba(239, 68, 68, 0.4); }
+        
+        .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-dark-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th { 
+            background-color: rgba(255, 255, 255, 0.02); 
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-active { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-returned { background: rgba(57, 255, 20, 0.1); color: var(--accent-glow); border: 1px solid var(--accent-muted); }
+
+        .client-info-block {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation Bar Layout -->
+    <nav style="background: var(--bg-dark-card); border-bottom: 1px solid var(--border-color); padding: 14px 40px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 700; color: var(--accent-glow); font-size: 1.1rem; letter-spacing: 0.5px;">AssetTracker Pro</span>
+        <div style="display: flex; gap: 24px;">
+            <a href="/" style="text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='var(--text-secondary)'">Inventory</a>
+            <a href="/bookings" style="text-decoration: none; color: #ffffff; font-weight: 600; border-bottom: 2px solid var(--accent-glow); padding-bottom: 4px;">Bookings</a>
+            <a href="/reports" style="text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='var(--text-secondary)'">Reports</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="margin-bottom: 30px;">
+            <h1>Asset Bookings Manager</h1>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Left Side Processing Window: Input Form Modules -->
+            <div>
+                <div class="card">
+                    <h3>New Outward Booking</h3>
+                    <form action="/book_out" method="POST">
+                        
+                        <!-- Client Contact Verification Metadata -->
+                        <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 8px; border: 1px dashed var(--border-color); margin-bottom: 16px;">
+                            <h4 style="margin: 0 0 10px 0; color: var(--text-primary);">Client Profile</h4>
+                            <div class="form-control">
+                                <input type="text" name="client_name" placeholder="First Name" required>
+                            </div>
+                            <div class="form-control">
+                                <input type="text" name="client_surname" placeholder="Surname" required>
+                            </div>
+                            <div class="form-control">
+                                <input type="email" name="client_email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-control">
+                                <input type="text" name="client_cell" placeholder="Cell / Telephone" required>
+                            </div>
+                            <div class="form-control">
+                                <input type="text" name="client_address" placeholder="Physical Address" required>
+                            </div>
+                        </div>
+
+                        <div class="form-control">
+                            <label>Date Booked Out</label>
+                            <input type="date" name="date_out" required id="default-date-out">
+                        </div>
+                        <div class="form-control">
+                            <label>Expected Return Date</label>
+                            <input type="date" name="date_due" required>
+                        </div>
+                        <div class="form-control">
+                            <label>Actual Contract Cost (R)</label>
+                            <input type="number" step="0.01" name="manual_cost" placeholder="Custom contract value" required>
+                        </div>       
+                        
+                        <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:6px;">Items to Book</label>
+                        <div id="booking-items-container">
+                            <div class="item-row">
+                                <select name="asset_ids[]" required>
+                                    <option value="" disabled selected>Select Item...</option>
+                                    {% for asset in assets %}
+                                    <option value="{{ asset.id }}">
+                                        {{ asset.name }} (Avail: {{ asset.available_qty }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                <input type="number" name="quantities[]" placeholder="Qty" min="1" required>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom: 16px; width:100%;" onclick="addBookingRow()">
+                            + Add Another Item
+                        </button>
+                        <button type="submit" class="btn" style="width:100%;">Process Booking Checkout</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side Workspace Grid: System Tracking Registers -->
+            <div>
+                <!-- Current Active Loans Matrix Layout -->
+                <div class="card">
+                    <h2>Active Bookings (Out on Loan)</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client Details</th>
+                                <th>Dates</th>
+                                <th>Booked Assets</th>
+                                <th>Financial Breakdown</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in active_bookings %}
+                            <tr>
+                                <td>
+                                    <strong style="color: #ffffff;">{{ booking.client_name }} {{ booking.client_surname }}</strong>
+                                    <div class="client-info-block">
+                                        Email: {{ booking.client_email }}<br>
+                                        Cell: {{ booking.client_cell }}<br>
+                                        Location: <small>{{ booking.client_address }}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong style="color: var(--accent-glow);">{{ booking.date_out }}</strong><br>
+                                    <small style="color: var(--text-secondary);">Until: {{ booking.date_due }}</small>
+                                </td>
+                                <td>
+                                    <ul style="margin:0; padding-left:16px;">
+                                        {% for item in booking.items_list %}
+                                        <li>{{ item.asset_name }} x<strong>{{ item.qty_booked }}</strong></li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td>
+                                    <span style="font-size: 0.85rem; color: var(--text-secondary);">Est. Inventory Value:</span><br>
+                                    <strong>R {{ "{:,.2f}".format(booking.booking_value) }}</strong>
+                                    <div style="margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--border-color);">
+                                        <span style="font-size: 0.85rem; color: var(--accent-glow);">Actual Contract Cost:</span><br>
+                                        <strong style="color: var(--accent-glow);">R {{ "{:,.2f}".format(booking.manual_cost | float) }}</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-active">Out</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <form action="/book_in/{{ booking.id }}" method="POST" style="display:inline;">
+                                            <button type="submit" class="btn btn-sm">Book In</button>
+                                        </form>
+                                        <form action="/delete_booking/{{ booking.id }}" method="POST" onsubmit="return confirm('Confirm deletion of active record? Instantly clears inventory visibility impact.');" style="display:inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary);">No assets are currently booked out.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Closed Historical Archives Ledger Panel Display -->
+                <div class="card">
+                    <h2>Archived Booking History</h2>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <label for="monthFilter">Filter by Booking Start Month:</label>
+                        <select id="monthFilter" style="width: auto;" onchange="filterHistoryByMonth()">
+                            <option value="all">Show Recent Records (Max 10)</option>
+                            <option value="-01-">January</option>
+                            <option value="-02-">February</option>
+                            <option value="-03-">March</option>
+                            <option value="-04-">April</option>
+                            <option value="-05-">May</option>
+                            <option value="-06-">June</option>
+                            <option value="-07-">July</option>
+                            <option value="-08-">August</option>
+                            <option value="-09-">September</option>
+                            <option value="-10-">October</option>
+                            <option value="-11-">November</option>
+                            <option value="-12-">December</option>
+                        </select>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client Details</th>
+                                <th>Dates</th>
+                                <th>Returned Assets Log</th>
+                                <th>Financial Breakdown</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            {% for booking in past_bookings %}
+                            <tr class="history-row" data-date="{{ booking.date_out }}">
+                                <td>
+                                    <strong style="color: #ffffff;">{{ booking.client_name }} {{ booking.client_surname }}</strong>
+                                    <div class="client-info-block">
+                                        Email: {{ booking.client_email }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span>Out: {{ booking.date_out }}</span><br>
+                                    <small style="color: var(--text-secondary);">Back: {{ booking.date_due }}</small>
+                                </td>
+                                <td>
+                                    <ul style="margin:0; padding-left:16px;">
+                                        {% for item in booking.items_list %}
+                                        <li>{{ item.asset_name }} x<strong>{{ item.qty_booked }}</strong></li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td>
+                                    <strong>R {{ "{:,.2f}".format(booking.manual_cost | float) }}</strong>
+                                </td>
+                                <td><span class="badge badge-returned">Returned</span></td>
+                                <td>
+                                    <form action="/delete_booking/{{ booking.id }}" method="POST" onsubmit="return confirm('Permanently erase historical entry? This structural step cannot be undone.');" style="display:inline;">
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary);">No historical return logs found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+           </div>
+        </div>
+    </div>
+
+    <script>
+        /* Automatically initialize the checkout entry date block component matching system time specifications */
+        document.getElementById('default-date-out').valueAsDate = new Date();
+
+        /* Handles programmatic row cloning generation to register multi-item booking selections */
+        function addBookingRow() {
+            const container = document.getElementById('booking-items-container');
+            const targetTemplate = container.firstElementChild;
+            
+            if(!targetTemplate) {
+                location.reload();
+                return;
+            }
+            
+            const clonedRow = targetTemplate.cloneNode(true);
+            clonedRow.querySelector('input').value = "";
+            clonedRow.querySelector('select').selectedIndex = 0;
+            container.appendChild(clonedRow);
+        }
+
+        /* Enforces initial page limits restricting the historical archived table rendering display loop onto 10 entries */
+        function applyInitialHistoryLimit() {
+            const logRows = document.querySelectorAll('.history-row');
+            logRows.forEach((row, index) => {
+                if (index >= 10) {
+                    row.style.display = 'none';
+                } else {
+                    row.style.display = '';
+                }
+            });
+        }
+
+        /* Controls tabular array conditional processing matched to contextual selection option change alerts */
+        function filterHistoryByMonth() {
+            const chosenSlice = document.getElementById('monthFilter').value;
+            const logRows = document.querySelectorAll('.history-row');
+            
+            if (chosenSlice === 'all') {
+                applyInitialHistoryLimit();
+                return;
+            }
+            
+            logRows.forEach(row => {
+                const itemDate = row.getAttribute('data-date');
+                if (itemDate && itemDate.includes(chosenSlice)) {
+                    row.style.display = ''; 
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        /* Assign application structural setup triggers across initial engine runtime startup sequences */
+        window.addEventListener('DOMContentLoaded', applyInitialHistoryLimit);
+    </script>
+</body>
+</html>

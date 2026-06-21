@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Tracker - Analytical Reports</title>
+    <style>
+        :root {
+            /* Neon Cyberpunk Theme Variables */
+            --bg-dark-base: #0a0c0e;       
+            --bg-dark-card: #12161a;       
+            --bg-dark-input: #171d22;      
+            --accent-glow: #39ff14;        
+            --text-primary: #f0f4f8;       
+            --text-secondary: #8a99ad;     
+            --border-color: #232c35;       
+            --grid-overlay: linear-gradient(rgba(57, 255, 20, 0.015) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(57, 255, 20, 0.015) 1px, transparent 1px);
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark-base);
+            background-image: var(--grid-overlay);
+            background-size: 40px 40px;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Summary Highlight Blocks */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: var(--bg-dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+            transition: border-color 0.3s;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(57, 255, 20, 0.2);
+        }
+
+        .metric-title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .metric-accent {
+            color: var(--accent-glow);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media(min-width: 950px) {
+            .grid-layout { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card {
+            background: var(--bg-dark-card);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        h2, h3 { margin-top: 0; color: #ffffff; border-bottom: 1px dashed var(--border-color); padding-bottom: 10px; }
+
+        input {
+            width: 100%;
+            background-color: var(--bg-dark-input);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-dark-card);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th { 
+            background-color: rgba(255, 255, 255, 0.02); 
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+    </style>
+</head>
+<body>
+
+    <nav style="background: var(--bg-dark-card); border-bottom: 1px solid var(--border-color); padding: 14px 40px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 700; color: var(--accent-glow); font-size: 1.1rem; letter-spacing: 0.5px;">AssetTracker Pro</span>
+        <div style="display: flex; gap: 24px;">
+            <a href="/" style="text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='var(--text-secondary)'">Inventory</a>
+            <a href="/bookings" style="text-decoration: none; color: var(--text-secondary); font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='var(--text-secondary)'">Bookings</a>
+            <a href="/reports" style="text-decoration: none; color: #ffffff; font-weight: 600; border-bottom: 2px solid var(--accent-glow); padding-bottom: 4px;">Reports</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="margin-bottom: 30px;">
+            <h1>Operational Analytics Core</h1>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Accumulated Contract Value</div>
+                <div class="metric-value metric-accent">R {{ "{:,.2f}".format(metrics.total_revenue) }}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Outstanding Active Loans</div>
+                <div class="metric-value">{{ metrics.active_loans }} Contracts</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Gross Volume Items Processed</div>
+                <div class="metric-value">{{ metrics.total_items_moved }} Units</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Mean Average Contract Return</div>
+                <div class="metric-value">R {{ "{:,.2f}".format(metrics.avg_contract_value) }}</div>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card">
+                <h2>Asset Category Performance Metric</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hardware Category Classification</th>
+                            <th>Total Allocations Issued</th>
+                            <th>Estimated Asset Exposure Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in category_analysis %}
+                        <tr>
+                            <td><strong style="color: #ffffff;">{{ cat.asset_category }}</strong></td>
+                            <td><span style="color: var(--accent-glow); font-weight: 600;">{{ cat.total_qty_booked }} Units</span></td>
+                            <td>R {{ "{:,.2f}".format(cat.estimated_stock_value) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--text-secondary);">No category tracking data recorded.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Top Client Portfolios by Value</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client Personal Designation</th>
+                            <th>Contracts Signed</th>
+                            <th>Gross Total Account Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in client_analysis %}
+                        <tr class="client-row">
+                            <td class="client-name-cell"><strong style="color: #ffffff;">{{ client.client_full_name }}</strong></td>
+                            <td>{{ client.total_bookings }}</td>
+                            <td style="color: var(--accent-glow); font-weight: 600;">R {{ "{:,.2f}".format(client.total_spend) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--text-secondary);">No customer spending patterns mapped yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Interactive Client Contribution Lookup</h2>
+            <div style="margin-bottom: 20px; max-width: 400px;">
+                <input type="text" id="analyticsSearch" onkeyup="filterClientReportRows()" placeholder="Type client name string to filter profiles...">
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                Matches entries live inside the primary dataset matrix view above. Use this to track critical branch accounts or high-yield corporate profiles.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        /* Implements real-time filtering on the client portfolio table row set */
+        function filterClientReportRows() {
+            const inputVal = document.getElementById('analyticsSearch').value.toLowerCase();
+            const targetRows = document.querySelectorAll('.client-row');
+            
+            targetRows.forEach(row => {
+                const searchString = row.querySelector('.client-name-cell').textContent.toLowerCase();
+                if (searchString.includes(inputVal)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

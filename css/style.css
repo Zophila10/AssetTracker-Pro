@@ -1,0 +1,236 @@
+/* ==========================================================================
+   GLOBAL THEME: CYBER OPS DARK MODERNE
+   ========================================================================== */
+:root {
+    --bg-dark-base: #0a0c0e;       /* Ultra deep charcoal/black background */
+    --bg-dark-card: #12161a;       /* Card/Panel container background */
+    --bg-dark-input: #171d22;      /* Forms & Input backgrounds */
+    
+    --accent-glow: #39ff14;        /* Intense Neon/Radon Green */
+    --accent-muted: #1e4620;       /* Muted Olive/Forest green border tint */
+    
+    --text-primary: #f0f4f8;       /* Crisp, clean off-white text */
+    --text-secondary: #8a99ad;     /* Soft slate/grey for subtitles & logs */
+    
+    --border-color: #232c35;       /* Subtle dark panel division lines */
+    --grid-overlay: linear-gradient(rgba(57, 255, 20, 0.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(57, 255, 20, 0.015) 1px, transparent 1px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark-base);
+    background-image: var(--grid-overlay);
+    background-size: 40px 40px;
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* ==========================================================================
+   LAYOUT & CONTAINER ARCHITECTURE
+   ========================================================================== */
+header {
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+}
+
+/* Flex Grid Workspace */
+.dashboard-grid {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.sidebar-panel {
+    flex: 1;
+    min-width: 320px;
+    max-width: 400px;
+}
+
+.main-content-panel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Cards & Sections */
+.card-panel {
+    background-color: var(--bg-dark-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.3s ease;
+}
+
+.card-panel:hover {
+    border-color: rgba(57, 255, 20, 0.2);
+}
+
+.card-panel h2 {
+    font-size: 1.35rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   UI COMPONENTS & INTERNALS
+   ========================================================================== */
+/* Form Fields */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    background-color: var(--bg-dark-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
+}
+
+/* Interactive Buttons */
+.btn-primary {
+    display: inline-block;
+    width: 100%;
+    background-color: transparent;
+    color: var(--accent-glow);
+    border: 1px solid var(--accent-glow);
+    border-radius: 6px;
+    padding: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-glow);
+    color: var(--bg-dark-base);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+.btn-action {
+    background-color: #1a2438;
+    color: #3b82f6;
+    border: 1px solid #2563eb;
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* Tables & Logs */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+th {
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+tr:hover td {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Badges & Micro-Copy */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-out {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-returned {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.subtext-log {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.empty-state {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 2rem 0;
+    font-style: italic;
+    font-size: 0.9rem;
+}
